@@ -1,0 +1,6 @@
+tensorflow>=2.16
+nibabel
+numpy
+opencv-python-headless
+pandas
+pytest

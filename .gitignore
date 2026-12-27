@@ -1,0 +1,24 @@
+# CT volumes, masks and anything derived from them stay out of Git
+data/
+*.nii
+*.nii.gz
+*.npz
+*.npy
+*.dcm
+*.png
+*.jpg
+
+# Trained models and run outputs
+outputs/
+*.keras
+*.h5
+
+# Notebooks can embed CT slices in their outputs
+*.ipynb
+
+# Local files
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
