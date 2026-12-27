@@ -3,4 +3,8 @@ nibabel
 numpy
 opencv-python-headless
 pandas
+scikit-learn
+matplotlib
+tqdm
+notebook
 pytest

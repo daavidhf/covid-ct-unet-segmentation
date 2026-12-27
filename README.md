@@ -22,6 +22,9 @@ Three-person team project for the **Deep Learning** course, MSc in Health Data S
 Pixel accuracy was 99.74%, but predicting "no infection" everywhere already gives 99.21%, so it says
 little about this problem.
 
+**Start with the [notebook](notebooks/covid_ct_segmentation.ipynb):** it walks through the original project step by step,
+with its results.
+
 ## Methods
 
 1. **Intensity harmonisation** (`src/data.py`): ten volumes are stored in Hounsfield units and ten as 0–255
@@ -79,7 +82,10 @@ python src/train.py --data-dir data/covid19-ct-scans --split patient --fold 0
 python src/train.py --data-dir data/covid19-ct-scans --split slice
 ```
 
-Each run saves the model and a `metrics.json` file in `outputs/`. A GPU is recommended.
+To run the notebook instead: `jupyter notebook notebooks/covid_ct_segmentation.ipynb`. With the dataset, it also
+shows figures with CT slices, so clear them before committing.
+
+Each run of `train.py` saves the model and a `metrics.json` file in `outputs/`. A GPU is recommended.
 
 The tests use synthetic volumes, so they do not need the dataset:
 
@@ -92,7 +98,8 @@ python -m pytest tests
 - The network is the one in the Keras example
   [Image segmentation with a U-Net-like architecture](https://keras.io/examples/vision/oxford_pets_image_segmentation/)
   by François Chollet (Apache License 2.0, see `third_party/`), as provided in the course materials.
-- The course also set the task, the image size and the training settings. Its notebook is not included here.
+- The course also set the task, the image size and the training settings. In the notebook, the function that reads
+  the volumes, the batch generator and the Dice function are also provided by the course or adapted from it.
 
 ## References
 

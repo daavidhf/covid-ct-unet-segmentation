@@ -15,6 +15,7 @@ outputs/
 
 # Notebooks can embed CT slices in their outputs
 *.ipynb
+!notebooks/covid_ct_segmentation.ipynb
 
 # Local files
 __pycache__/
