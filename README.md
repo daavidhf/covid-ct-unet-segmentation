@@ -1,16 +1,11 @@
 # COVID-19 Infection Segmentation in Lung CT
 
-Outlining infected lung tissue in CT slices with a small U-Net-like network trained from scratch,
-on 20 public CT volumes where infection covers less than 1% of the pixels.
+A small U-Net-like network, trained from scratch, that outlines infected lung tissue in CT slices. It uses 20 public CT
+volumes, and infection covers less than 1% of the pixels.
 
-Three-person team project for the **Deep Learning** course, MSc in Health Data Science (URV).
+I did this with two classmates for the **Deep Learning** course (MSc in Health Data Science, URV).
 
-## Key results
-
-> These are the results of the original course project, which split the data **by slice**. Slices from one
-> patient can fall on both sides, and the same slices were used to choose the checkpoint and to score it,
-> so the figures are probably optimistic. The patient-level split in this repository has been tested on
-> synthetic volumes but **not yet trained on the real data**.
+## Results
 
 | Metric (infection class) | Validation, split by slice |
 |---|---|
@@ -19,11 +14,14 @@ Three-person team project for the **Deep Learning** course, MSc in Health Data S
 | Precision | 0.860 |
 | Recall | 0.810 |
 
-Pixel accuracy was 99.74%, but predicting "no infection" everywhere already gives 99.21%, so it says
-little about this problem.
+Pixel accuracy was 99.74%, which sounds better than it is: predicting "no infection" everywhere already gives 99.21%.
 
-**Start with the [notebook](notebooks/covid_ct_segmentation.ipynb):** it walks through the original project step by step,
-with its results.
+**These figures are probably optimistic.** They come from the original course project, which split the data by slice, so
+slices from one patient can fall on both sides. The same slices were also used to choose the checkpoint and to score it.
+This repository adds a split by patient. It has been tested on synthetic volumes but not yet trained on the real data.
+
+The [notebook](notebooks/covid_ct_segmentation.ipynb) goes through the original project step by step and is the best
+place to start.
 
 ## Methods
 
@@ -48,11 +46,11 @@ The original split is still available with `--split slice`.
 
 ## Limitations
 
-- **Small dataset:** 18 cases, all with COVID-19, so there are no healthy lungs or other pneumonias.
-- **2D and low resolution:** slices are processed independently at 128×128, which loses small lesions.
-- **Class imbalance** is not addressed in the loss. A Dice or focal loss is a natural next step.
+There are only 18 cases and all of them have COVID-19, so the network has never seen healthy lungs or other pneumonias.
+Slices are processed one by one at 128×128, which loses small lesions. The loss does not account for the class imbalance;
+a Dice or focal loss is the next thing to try.
 
-This is coursework, not a tool for clinical use.
+None of this is meant for clinical use.
 
 ## Data access
 
